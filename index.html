@@ -296,11 +296,11 @@
 
 <script>
 const items = [
-  { name: "청룡 스파크", pct: 30, color: "#1f6b4a", light:"#2e9c6d" },
-  { name: "블루 큐라소", pct: 30, color: "#1a4f8c", light:"#2f7dc9" },
-  { name: "버진 하이눈", pct: 15, color: "#8c1a3a", light:"#c9305e" },
-  { name: "귤 모찌", pct: 15, color: "#a85e12", light:"#e08b25" },
-  { name: "초코 바나나 모찌", pct: 10, color: "#5a3418", light:"#8a5527" },
+  { name: "귤 반개", pct: 55, color: "#a85e12", light:"#e08b25" },
+  { name: "누텔라 1숟가락", pct: 30, color: "#5a3418", light:"#8a5527" },
+  { name: "칵테일랜덤 스몰", pct: 7, color: "#1a4f8c", light:"#2f7dc9" },
+  { name: "칵테일랜덤 라지", pct: 3, color: "#8c1a3a", light:"#c9305e" },
+  { name: "모찌 랜덤", pct: 5, color: "#1f6b4a", light:"#2e9c6d" },
 ];
 
 const wheel = document.getElementById('wheel');
@@ -372,28 +372,6 @@ function buildWheelSVG(){
       <path d="${path}" fill="url(#${gradId})" stroke="#0b0805" stroke-width="2"/>
     `;
 
-    // 텍스트 배치 (세그먼트 중앙 각도)
-    const midAngle = (start+end)/2;
-    const midRad = midAngle*Math.PI/180;
-    const textR = r*0.62;
-    const tx = cx + textR*Math.cos(midRad);
-    const ty = cy + textR*Math.sin(midRad);
-    let textRotate = midAngle + 90;
-    if(textRotate > 90 && textRotate < 270){ textRotate += 180; }
-
-    // 이름 줄바꿈 처리 (넓은 항목은 한 줄, 좁은 항목은 두 줄)
-    const words = it.name.split(' ');
-    let lines;
-    if(sweep >= 90){ lines = [it.name]; }
-    else if(words.length >= 2){ lines = [words.slice(0,1).join(' '), words.slice(1).join(' ')]; }
-    else { lines = [it.name]; }
-
-    svg += `<g transform="translate(${tx},${ty}) rotate(${textRotate})">`;
-    lines.forEach((line, li)=>{
-      const dy = (li - (lines.length-1)/2) * 15;
-      svg += `<text x="0" y="${dy}" text-anchor="middle" font-size="15" font-weight="bold" fill="#f4e4a1" style="font-family:Georgia, serif;" stroke="#0b0805" stroke-width="0.4">${line}</text>`;
-    });
-    svg += `</g>`;
   });
 
   // 중앙 골드 링 장식
